@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+farmaplus.db
+.venv/
+venv/
+*.burp
+uploads/
