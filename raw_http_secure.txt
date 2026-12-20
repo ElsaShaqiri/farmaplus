@@ -1,0 +1,652 @@
+===== T1a V1 - Dafina: receta e vet 2401
+--- KERKESA
+GET /api/recetat/2401 HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:39 GMT
+Content-Type: application/json
+Content-Length: 306
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Cache-Control: no-store
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:39 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+{"approved_by":3,"birth_year":2004,"clinic":"QKMF Prishtin\u00eb","date":"2026-11-18","diagnosis":"Rinit alergjik","doctor":"Dr. Lira Hoxha","dosage":"1 tablet\u00eb n\u00eb dit\u00eb, 10 dit\u00eb","id":2401,"medication":"Loratadin\u00eb 10 mg","patient":"Dafina Berisha","status":"aprovuar","user_id":1}
+
+
+===== T1b V1 - Dafina: receta e Besnikut 2402
+--- KERKESA
+GET /api/recetat/2402 HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 404 NOT FOUND
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:39 GMT
+Content-Type: application/json
+Content-Length: 22
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Cache-Control: no-store
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:39 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+{"error":"Not found"}
+
+
+===== T1c V1 - Besnik: receta e vet 2402 (per Comparer)
+--- KERKESA
+GET /api/recetat/2402 HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:39 GMT
+Content-Type: application/json
+Content-Length: 300
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Cache-Control: no-store
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:39 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+{"approved_by":3,"birth_year":1998,"clinic":"QKMF Prishtin\u00eb","date":"2026-11-19","diagnosis":"Hipertension arterial","doctor":"Dr. Ilir Morina","dosage":"1 tablet\u00eb n\u00eb m\u00ebngjes","id":2402,"medication":"Amlodipin\u00eb 5 mg","patient":"Besnik Gashi","status":"aprovuar","user_id":2}
+
+
+===== T2a V2 - price=0.99
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 89
+Cookie: session=<MASKUAR>
+
+product_id=5&price=0.99&quantity=1&csrf_token=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:39 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2605
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:39 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Porosia #5003 · FarmaPlus</title>
+<h1>Porosia <span class="oid">#5003</span> u krijua</h1>
+<dt class="tot">Totali</dt><dd class="tot">39.90 €</dd>
+
+===== T2b V2 - quantity=-1
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 91
+Cookie: session=<MASKUAR>
+
+product_id=5&price=39.90&quantity=-1&csrf_token=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 400 BAD REQUEST
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:39 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1734
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:39 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Kërkesa nuk u pranua · FarmaPlus</title>
+<div class="alert">Sasi e pavlefshme. Për këtë produkt lejohen 1–2 pako.</div>
+<h1>Kërkesa nuk u pranua</h1>
+
+===== T3 V3 - Dafina: porosia 5001 e Besnikut
+--- KERKESA
+GET /api/porosite/5001 HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 404 NOT FOUND
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:39 GMT
+Content-Type: application/json
+Content-Length: 22
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Cache-Control: no-store
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:39 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+{"error":"Not found"}
+
+
+===== T4a V4 - Vesa (farmacist): GET /admin
+--- KERKESA
+GET /admin HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:39 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 7267
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:39 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Paneli i farmacistit · FarmaPlus</title>
+
+===== T4b V4 - Dafina (klient): GET /admin
+--- KERKESA
+GET /admin HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 403 FORBIDDEN
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:39 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1706
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:39 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Qasje e ndaluar · FarmaPlus</title>
+<div class="alert">Ky veprim lejohet vetëm për farmacistin.</div>
+<h1>Qasje e ndaluar</h1>
+
+===== T4c V4 - Dafina aprovon receten e vet 2404
+--- KERKESA
+POST /admin/recetat/2404/aprovo HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 54
+Cookie: session=<MASKUAR>
+
+csrf_token=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 403 FORBIDDEN
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:39 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1706
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:39 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Qasje e ndaluar · FarmaPlus</title>
+<div class="alert">Ky veprim lejohet vetëm për farmacistin.</div>
+<h1>Qasje e ndaluar</h1>
+
+===== T5a V5 - kuponi, hera 1
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 110
+Cookie: session=<MASKUAR>
+
+product_id=4&price=12.50&quantity=1&coupon=MIRESEVINI10&csrf_token=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2589
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Porosia #5004 · FarmaPlus</title>
+<h1>Porosia <span class="oid">#5004</span> u krijua</h1>
+<dt class="tot">Totali</dt><dd class="tot">11.25 €</dd>
+
+===== T5b V5 - kuponi, hera 2
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 110
+Cookie: session=<MASKUAR>
+
+product_id=4&price=12.50&quantity=1&coupon=MIRESEVINI10&csrf_token=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 400 BAD REQUEST
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1723
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Kërkesa nuk u pranua · FarmaPlus</title>
+<div class="alert">Kuponin MIRESEVINI10 e ke përdorur një herë.</div>
+<h1>Kërkesa nuk u pranua</h1>
+
+===== T6 V6 - Besnik: Amoksicilinë pa hapin 1
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 89
+Cookie: session=<MASKUAR>
+
+product_id=8&price=4.20&quantity=1&csrf_token=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 400 BAD REQUEST
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1733
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Kërkesa nuk u pranua · FarmaPlus</title>
+<div class="alert">Ky barnë kërkon recetë të verifikuar. Fillo nga hapi 1.</div>
+<h1>Kërkesa nuk u pranua</h1>
+
+===== T7 V7 - Set-Cookie pas kycjes
+--- KERKESA
+POST /login HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 89
+Cookie: session=<MASKUAR>
+
+username=dafina&password=dafina123&csrf_token=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 302 FOUND
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 197
+Location: /shop
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+
+===== T8a V8 - /logout
+--- KERKESA
+GET /logout HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 302 FOUND
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 199
+Location: /login
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+
+===== T8b V8 - cookie i vjeter pas daljes
+--- KERKESA
+GET /api/profili HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 401 UNAUTHORIZED
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: application/json
+Content-Length: 25
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Cache-Control: no-store
+Vary: Cookie
+Set-Cookie: session=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+{"error":"Unauthorized"}
+
+
+===== T9 V9 - q=test123<b>
+--- KERKESA
+GET /shop?q=test123%3Cb%3E HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2370
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Katalogu · FarmaPlus</title>
+<h1>Shëndeti yt, në duar të sigurta.</h1>
+<p class="search-info">Rezultatet për: <b>test123&lt;b&gt;</b> (0)</p>
+
+===== T10a V10 - q=' (gabim SQL)
+--- KERKESA
+GET /shop?q=%27 HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2348
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Katalogu · FarmaPlus</title>
+<h1>Shëndeti yt, në duar të sigurta.</h1>
+<p class="search-info">Rezultatet për: <b>&#39;</b> (0)</p>
+
+===== T10b V10 - q=x' OR 1=1 --
+--- KERKESA
+GET /shop?q=x%27%20OR%201%3D1%20-- HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2370
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Katalogu · FarmaPlus</title>
+<h1>Shëndeti yt, në duar të sigurta.</h1>
+<p class="search-info">Rezultatet për: <b>x&#39; OR 1=1 --</b> (0)</p>
+
+===== T11 V11 - header-at e pergjigjes
+--- KERKESA
+GET /shop HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 10474
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Katalogu · FarmaPlus</title>
+<h1>Shëndeti yt, në duar të sigurta.</h1>
+<h3>Paracetamol 500 mg</h3>
+<h3>Ibuprofen 400 mg</h3>
+<h3>Vitaminë C 1000 mg</h3>
+<h3>Omega-3 Fish Oil</h3>
+<h3>Aparat për matjen e tensionit</h3>
+<h3>Krem mbrojtës SPF 50</h3>
+<h3>Loratadinë 10 mg</h3>
+<h3>Amoksicilinë 500 mg</h3>
+
+===== T12a V12 - PUT /api/profili me "role":"farmacist"
+--- KERKESA
+PUT /api/profili HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/json
+Content-Length: 49
+Cookie: session=<MASKUAR>
+X-CSRF-Token: <MASKUAR>
+
+{"phone": "+383 44 000 001", "role": "farmacist"}
+--- PERGJIGJJA
+HTTP/1.1 400 BAD REQUEST
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: application/json
+Content-Length: 42
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Cache-Control: no-store
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+{"error":"Fusha t\u00eb palejuara: role"}
+
+
+===== T12b V12 - Dafina pas mass assignment: GET /admin
+--- KERKESA
+GET /admin HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 403 FORBIDDEN
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1706
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Qasje e ndaluar · FarmaPlus</title>
+<div class="alert">Ky veprim lejohet vetëm për farmacistin.</div>
+<h1>Qasje e ndaluar</h1>
+
+===== T13a V13 - ngarkimi i receta.html
+--- KERKESA
+POST /recetat/ngarko HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: multipart/form-data; boundary=----FarmaPlusKufiri7MA4YWxk
+Content-Length: 312
+Cookie: session=<MASKUAR>
+
+------FarmaPlusKufiri7MA4YWxk
+Content-Disposition: form-data; name="csrf_token"
+
+<MASKUAR>
+------FarmaPlusKufiri7MA4YWxk
+Content-Disposition: form-data; name="file"; filename="receta.html"
+Content-Type: text/html
+
+<b>test123</b> receta
+------FarmaPlusKufiri7MA4YWxk--
+
+--- PERGJIGJJA
+HTTP/1.1 400 BAD REQUEST
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1723
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Kërkesa nuk u pranua · FarmaPlus</title>
+<div class="alert">Lejohen vetëm skedarë PDF, JPG ose PNG.</div>
+<h1>Kërkesa nuk u pranua</h1>
+
+===== T13b V13 - GET /uploads/receta.html
+--- KERKESA
+GET /uploads/receta.html HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 404 NOT FOUND
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 207
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+
+===== U1 - POST /checkout pa csrf_token
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 34
+Cookie: session=<MASKUAR>
+
+product_id=1&price=1.80&quantity=1
+--- PERGJIGJJA
+HTTP/1.1 403 FORBIDDEN
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1716
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Expires=Thu, 10 Dec 2026 11:46:40 GMT; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+[HTML i shkurtuar]
+<title>Kërkesa u refuzua · FarmaPlus</title>
+<div class="alert">Token-i CSRF mungon ose është i pavlefshëm.</div>
+<h1>Kërkesa u refuzua</h1>
+
+===== U2 - tentimi i 6-te i gabuar i kycjes (besnik)
+--- KERKESA
+POST /login HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 86
+Cookie: session=<MASKUAR>
+
+username=besnik&password=gabim6&csrf_token=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 429 TOO MANY REQUESTS
+Server: FarmaPlus
+Date: Thu, 10 Dec 2026 11:16:41 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2031
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: same-origin
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Kyçu · FarmaPlus</title>
+<div class="alert">Shumë tentime të pasakta. Provo përsëri pas 5 minutash.</div>
+<h1>Farmacisti yt,<br>edhe kur je në shtëpi.</h1>
+

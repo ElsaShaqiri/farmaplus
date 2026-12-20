@@ -1,0 +1,538 @@
+===== T1a V1 - Dafina: receta e vet 2401
+--- KERKESA
+GET /api/recetat/2401 HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:34 GMT
+Content-Type: application/json
+Content-Length: 306
+Vary: Cookie
+Connection: close
+
+{"approved_by":3,"birth_year":2004,"clinic":"QKMF Prishtin\u00eb","date":"2026-11-18","diagnosis":"Rinit alergjik","doctor":"Dr. Lira Hoxha","dosage":"1 tablet\u00eb n\u00eb dit\u00eb, 10 dit\u00eb","id":2401,"medication":"Loratadin\u00eb 10 mg","patient":"Dafina Berisha","status":"aprovuar","user_id":1}
+
+
+===== T1b V1 - Dafina: receta e Besnikut 2402
+--- KERKESA
+GET /api/recetat/2402 HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: application/json
+Content-Length: 300
+Vary: Cookie
+Connection: close
+
+{"approved_by":3,"birth_year":1998,"clinic":"QKMF Prishtin\u00eb","date":"2026-11-19","diagnosis":"Hipertension arterial","doctor":"Dr. Ilir Morina","dosage":"1 tablet\u00eb n\u00eb m\u00ebngjes","id":2402,"medication":"Amlodipin\u00eb 5 mg","patient":"Besnik Gashi","status":"aprovuar","user_id":2}
+
+
+===== T1c V1 - Besnik: receta e vet 2402 (per Comparer)
+--- KERKESA
+GET /api/recetat/2402 HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: application/json
+Content-Length: 300
+Vary: Cookie
+Connection: close
+
+{"approved_by":3,"birth_year":1998,"clinic":"QKMF Prishtin\u00eb","date":"2026-11-19","diagnosis":"Hipertension arterial","doctor":"Dr. Ilir Morina","dosage":"1 tablet\u00eb n\u00eb m\u00ebngjes","id":2402,"medication":"Amlodipin\u00eb 5 mg","patient":"Besnik Gashi","status":"aprovuar","user_id":2}
+
+
+===== T2a V2 - price=0.99
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 34
+Cookie: session=<MASKUAR>
+
+product_id=5&price=0.99&quantity=1
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2531
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Porosia #5003 · FarmaPlus</title>
+<h1>Porosia <span class="oid">#5003</span> u krijua</h1>
+<dt class="tot">Totali</dt><dd class="tot">0.99 €</dd>
+
+===== T2b V2 - quantity=-1
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 36
+Cookie: session=<MASKUAR>
+
+product_id=5&price=39.90&quantity=-1
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2535
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Porosia #5004 · FarmaPlus</title>
+<h1>Porosia <span class="oid">#5004</span> u krijua</h1>
+<dt class="tot">Totali</dt><dd class="tot">-39.90 €</dd>
+
+===== T3 V3 - Dafina: porosia 5001 e Besnikut
+--- KERKESA
+GET /api/porosite/5001 HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: application/json
+Content-Length: 280
+Vary: Cookie
+Connection: close
+
+{"address":"Rr. Garibaldi 4, Prishtin\u00eb","coupon":null,"created":"2026-11-28 10:14","customer":"Besnik Gashi","discount":0.0,"id":5001,"phone":"+383 44 000 002","price":12.5,"product":"Omega-3 Fish Oil","product_id":4,"qty":2,"status":"D\u00ebrguar","total":25.0,"user_id":2}
+
+
+===== T4a V4 - Vesa (farmacist): GET /admin
+--- KERKESA
+GET /admin HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 6504
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Paneli i farmacistit · FarmaPlus</title>
+
+===== T4b V4 - Dafina (klient): GET /admin
+--- KERKESA
+GET /admin HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 6413
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Paneli i farmacistit · FarmaPlus</title>
+
+===== T4c V4 - Dafina aprovon receten e vet 2404
+--- KERKESA
+POST /admin/recetat/2404/aprovo HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 0
+Cookie: session=<MASKUAR>
+
+
+--- PERGJIGJJA
+HTTP/1.1 302 FOUND
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 255
+Location: /admin?ok=Receta+%232404+u+aprovua
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+
+===== T5a V5 - kuponi, hera 1
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 55
+Cookie: session=<MASKUAR>
+
+product_id=4&price=12.50&quantity=1&coupon=MIRESEVINI10
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2517
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Porosia #5005 · FarmaPlus</title>
+<h1>Porosia <span class="oid">#5005</span> u krijua</h1>
+<dt class="tot">Totali</dt><dd class="tot">11.25 €</dd>
+
+===== T5b V5 - kuponi, hera 2
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 55
+Cookie: session=<MASKUAR>
+
+product_id=4&price=12.50&quantity=1&coupon=MIRESEVINI10
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2517
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Porosia #5006 · FarmaPlus</title>
+<h1>Porosia <span class="oid">#5006</span> u krijua</h1>
+<dt class="tot">Totali</dt><dd class="tot">11.25 €</dd>
+
+===== T6 V6 - Besnik: Amoksicilinë pa hapin 1
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 34
+Cookie: session=<MASKUAR>
+
+product_id=8&price=4.20&quantity=1
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2469
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Porosia #5007 · FarmaPlus</title>
+<h1>Porosia <span class="oid">#5007</span> u krijua</h1>
+<dt class="tot">Totali</dt><dd class="tot">4.20 €</dd>
+
+===== T7 V7 - Set-Cookie pas kycjes
+--- KERKESA
+POST /login HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 34
+
+username=dafina&password=dafina123
+--- PERGJIGJJA
+HTTP/1.1 302 FOUND
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 197
+Location: /shop
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Path=/
+Connection: close
+
+[HTML i shkurtuar]
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+
+===== T8a V8 - /logout
+--- KERKESA
+GET /logout HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 302 FOUND
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 199
+Location: /login
+Vary: Cookie
+Set-Cookie: session=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/
+Connection: close
+
+[HTML i shkurtuar]
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+
+===== T8b V8 - cookie i vjeter pas daljes
+--- KERKESA
+GET /api/profili HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: application/json
+Content-Length: 176
+Vary: Cookie
+Connection: close
+
+{"address":"Rr. Agim Ramadani 10, Prishtin\u00eb","email":"dafina@farmaplus.test","id":1,"name":"Dafina Berisha","phone":"+383 44 000 001","role":"klient","username":"dafina"}
+
+
+===== T9 V9 - q=test123<b>
+--- KERKESA
+GET /shop?q=test123%3Cb%3E HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2292
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Katalogu · FarmaPlus</title>
+<h1>Shëndeti yt, në duar të sigurta.</h1>
+<p class="search-info">Rezultatet për: <b>test123<b></b> (0)</p>
+
+===== T10a V10 - q=' (gabim SQL)
+--- KERKESA
+GET /shop?q=%27 HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 500 INTERNAL SERVER ERROR
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 897
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<h1>500 Internal Server Error</h1>
+<pre>Traceback (most recent call last):
+  File &#34;C:\Users\<perdoruesi>\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py&#34;, line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File &#34;C:\Users\<perdoruesi>\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py&#34;, line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File &#34;C:\Users\<perdoruesi>\Desktop\FarmaPlus\farmaplus\app.py&#34;, line 356, in shop
+    rows = db().execute(sql).fetchall()
+           ~~~~~~~~~~~~^^^^^
+sqlite3.OperationalError: unrecognized token: &#34;&#39; ORDER BY id&#34;
+</pre>
+<p>FarmaPlus debug · Flask 3.1.3 · Werkzeug 3.1.9 · Python 3.14.8 · SQLite 3.50.4 · Windows</p>
+
+===== T10b V10 - q=x' OR 1=1 --
+--- KERKESA
+GET /shop?q=x%27%20OR%201%3D1%20-- HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 11013
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Katalogu · FarmaPlus</title>
+<h1>Shëndeti yt, në duar të sigurta.</h1>
+<p class="search-info">Rezultatet për: <b>x' OR 1=1 --</b> (9)</p>
+<h3>Paracetamol 500 mg</h3>
+<h3>Ibuprofen 400 mg</h3>
+<h3>Vitaminë C 1000 mg</h3>
+<h3>Omega-3 Fish Oil</h3>
+<h3>Aparat për matjen e tensionit</h3>
+<h3>Krem mbrojtës SPF 50</h3>
+<h3>Loratadinë 10 mg</h3>
+<h3>Amoksicilinë 500 mg</h3>
+<h3>Kodeinë 30 mg</h3>
+
+===== T11 V11 - header-at e pergjigjes
+--- KERKESA
+GET /shop HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 10141
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Katalogu · FarmaPlus</title>
+<h1>Shëndeti yt, në duar të sigurta.</h1>
+<h3>Paracetamol 500 mg</h3>
+<h3>Ibuprofen 400 mg</h3>
+<h3>Vitaminë C 1000 mg</h3>
+<h3>Omega-3 Fish Oil</h3>
+<h3>Aparat për matjen e tensionit</h3>
+<h3>Krem mbrojtës SPF 50</h3>
+<h3>Loratadinë 10 mg</h3>
+<h3>Amoksicilinë 500 mg</h3>
+
+===== T12a V12 - PUT /api/profili me "role":"farmacist"
+--- KERKESA
+PUT /api/profili HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/json
+Content-Length: 49
+Cookie: session=<MASKUAR>
+
+{"phone": "+383 44 000 001", "role": "farmacist"}
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: application/json
+Content-Length: 179
+Vary: Cookie
+Set-Cookie: session=<MASKUAR>; Path=/
+Connection: close
+
+{"address":"Rr. Agim Ramadani 10, Prishtin\u00eb","email":"dafina@farmaplus.test","id":1,"name":"Dafina Berisha","phone":"+383 44 000 001","role":"farmacist","username":"dafina"}
+
+
+===== T12b V12 - Dafina pas mass assignment: GET /admin
+--- KERKESA
+GET /admin HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 6932
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Paneli i farmacistit · FarmaPlus</title>
+
+===== T13a V13 - ngarkimi i receta.html
+--- KERKESA
+POST /recetat/ngarko HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: multipart/form-data; boundary=----FarmaPlusKufiri7MA4YWxk
+Content-Length: 183
+Cookie: session=<MASKUAR>
+
+------FarmaPlusKufiri7MA4YWxk
+Content-Disposition: form-data; name="file"; filename="receta.html"
+Content-Type: text/html
+
+<b>test123</b> receta
+------FarmaPlusKufiri7MA4YWxk--
+
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2210
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Ngarko recetën · FarmaPlus</title>
+<h1>Ngarko recetën e letrës</h1>
+<div class="ok-line">✓ Receta <b>receta.html</b> u ngarkua. <a href="/uploads/receta.html">Shiko skedarin</a></div>
+
+===== T13b V13 - GET /uploads/receta.html
+--- KERKESA
+GET /uploads/receta.html HTTP/1.1
+Host: 127.0.0.1:5000
+Cookie: session=<MASKUAR>
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Disposition: inline; filename=receta.html
+Content-Type: text/html; charset=utf-8
+Content-Length: 21
+Last-Modified: Thu, 10 Dec 2026 11:16:35 GMT
+Cache-Control: no-cache
+ETag: "1796901395.643669-21-3665631211"
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Accept-Ranges: bytes
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<b>test123</b> receta
+
+===== U1 - POST /checkout pa csrf_token
+--- KERKESA
+POST /checkout HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 34
+Cookie: session=<MASKUAR>
+
+product_id=1&price=1.80&quantity=1
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2446
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Porosia #5008 · FarmaPlus</title>
+<h1>Porosia <span class="oid">#5008</span> u krijua</h1>
+<dt class="tot">Totali</dt><dd class="tot">1.80 €</dd>
+
+===== U2 - tentimi i 6-te i gabuar i kycjes (besnik)
+--- KERKESA
+POST /login HTTP/1.1
+Host: 127.0.0.1:5000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 31
+
+username=besnik&password=gabim6
+--- PERGJIGJJA
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.8
+Date: Thu, 10 Dec 2026 11:16:37 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1865
+Vary: Cookie
+Connection: close
+
+[HTML i shkurtuar]
+<title>Kyçu · FarmaPlus</title>
+<div class="alert">Emri i përdoruesit ose fjalëkalimi është i pasaktë.</div>
+<h1>Farmacisti yt,<br>edhe kur je në shtëpi.</h1>
+
