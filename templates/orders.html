@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Porositë{% endblock %}
+{% block content %}
+<h1 class="page-title">Porositë e mia</h1>
+{% if orders %}
+<div class="card table-card">
+<table>
+  <thead><tr><th>Nr.</th><th>Produkti</th><th>Sasia</th><th>Çmimi</th><th>Zbritja</th><th>Totali</th><th>Statusi</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr><td><a href="/porosite/{{ o.id }}">#{{ o.id }}</a></td><td>{{ o.product }}</td><td>{{ o.qty }}</td><td>{{ '%.2f' % o.price }} €</td>
+      <td>{{ ('−%.2f €' % o.discount) if o.discount else '–' }}</td><td><b>{{ '%.2f' % o.total }} €</b></td><td><span class="status">{{ o.status }}</span></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="card empty">Nuk ke ende porosi. <a href="/shop">Shko te katalogu</a></div>
+{% endif %}
+{% endblock %}

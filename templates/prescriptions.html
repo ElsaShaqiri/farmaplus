@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Recetat e mia{% endblock %}
+{% block content %}
+<h1 class="page-title">Recetat e mia</h1>
+<p class="muted lead">Recetat elektronike që mjeku yt i ka dërguar në FarmaPlus. Recetat e reja duhet t'i aprovojë farmacisti.</p>
+<p><a class="btn ghost" href="/recetat/ngarko">Ngarko recetën e letrës (PDF ose foto)</a></p>
+<section class="rx-list">
+{% for r in items %}
+  <a class="card rx" href="/recetat/{{ r.id }}">
+    <div class="rx-tag">Rx</div>
+    <div class="rx-main">
+      <b>{{ r.medication }}</b>
+      <span class="muted">{{ r.doctor }} · {{ r.clinic }}</span>
+    </div>
+    <div class="rx-side"><span class="status {{ 'status-wait' if r.status != 'aprovuar' }}">{{ r.status }}</span><b>#{{ r.id }}</b><span class="muted">{{ r.date }}</span></div>
+  </a>
+{% else %}
+  <div class="card empty">Nuk ke receta aktive.</div>
+{% endfor %}
+</section>
+{% endblock %}

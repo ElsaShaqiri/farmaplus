@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Profili{% endblock %}
+{% block content %}
+<h1 class="page-title">Profili im</h1>
+<p class="muted lead">Të dhënat e kontaktit për dërgesat. Ndryshimet ruhen përmes API-së <code>PUT /api/profili</code> (JSON).</p>
+<section class="card profile">
+  <form id="profile-form">
+    <label>Emri dhe mbiemri<input name="name"></label>
+    <label>Email-i<input name="email" type="email"></label>
+    <label>Telefoni<input name="phone"></label>
+    <label>Adresa e dërgesës<input name="address"></label>
+    <button class="btn primary" type="submit">Ruaj ndryshimet</button>
+    <span id="profile-msg" class="muted"></span>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/profile.js') }}"></script>{% endblock %}

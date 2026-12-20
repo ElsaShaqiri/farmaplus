@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Kyçu{% endblock %}
+{% block mainclass %}login-wrap{% endblock %}
+{% block content %}
+<section class="login-art">
+  <div class="brand big"><svg class="logo-mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#fff" fill-opacity=".18"/><path d="M16 9h8v7h7v8h-7v7h-8v-7H9v-8h7z" fill="#fff"/></svg><span>Farma<b>Plus</b></span></div>
+  <h1>Farmacisti yt,<br>edhe kur je në shtëpi.</h1>
+  <p>Porosit barna pa recetë, ngarko recetën nga mjeku dhe ndiq porositë nga një vend i vetëm.</p>
+  <ul class="perks">
+    <li><span>✓</span> Recetat elektronike nga QKMF</li>
+    <li><span>✓</span> Receta e letrës si PDF ose foto</li>
+    <li><span>✓</span> Këshilla falas nga farmacisti</li>
+  </ul>
+  <div class="floating f1"></div><div class="floating f2"></div><div class="floating f3"></div>
+</section>
+<section class="login-card">
+  <h2>Mirë se erdhe</h2>
+  <p class="muted">Kyçu në llogarinë tënde FarmaPlus</p>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="POST" action="/login">
+    {% if csrf %}<input type="hidden" name="csrf_token" value="{{ csrf }}">{% endif %}
+    <label>Përdoruesi<input name="username" autocomplete="username" placeholder="p.sh. dafina"></label>
+    <label>Fjalëkalimi<input name="password" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+    <button class="btn primary wide" type="submit">Kyçu</button>
+  </form>
+  <p class="hint">Klientë: <code>dafina / dafina123</code> · <code>besnik / besnik123</code><br>Farmacist: <code>vesa / vesa123</code></p>
+  <span class="mode {{ 'mode-secure' if secure else 'mode-vuln' }} corner">{{ 'SECURE MODE' if secure else 'LAB · i cenueshëm' }}</span>
+</section>
+{% endblock %}

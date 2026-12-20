@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ heading or 'Gabim' }}{% endblock %}
+{% block content %}
+<section class="card confirm">
+  <div class="ok-icon err">!</div>
+  <h1>{{ heading or 'Kërkesa nuk u pranua' }}</h1>
+  <div class="alert">{{ message }}</div>
+  <div class="row-btns"><a class="btn primary" href="/shop">Kthehu te katalogu</a></div>
+</section>
+{% endblock %}

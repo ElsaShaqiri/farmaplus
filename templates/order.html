@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Porosia #{{ oid }}{% endblock %}
+{% block content %}
+<a class="back" href="/porosite">Kthehu te porositë</a>
+<section class="card rx-detail" id="order" data-id="{{ oid }}">
+  <p class="muted">Duke ngarkuar porosinë…</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/order.js') }}"></script>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Ngarko recetën{% endblock %}
+{% block content %}
+<a class="back" href="/recetat">Kthehu te recetat</a>
+<section class="card confirm left">
+  <h1>Ngarko recetën e letrës</h1>
+  <p class="muted">Nëse mjeku ta ka dhënë recetën në letër, fotografoje ose skanoje dhe ngarkoje këtu. Farmacisti e shqyrton para se ta përgatisë porosinë. Lejohen skedarë PDF, JPG ose PNG deri në 2 MB.</p>
+  {% if done %}<div class="ok-line">✓ Receta <b>{{ done }}</b> u ngarkua. <a href="{{ link }}">Shiko skedarin</a></div>{% endif %}
+  <form method="POST" action="/recetat/ngarko" enctype="multipart/form-data">
+    {% if csrf %}<input type="hidden" name="csrf_token" value="{{ csrf }}">{% endif %}
+    <label>Skedari i recetës<input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png"></label>
+    <button class="btn primary wide" type="submit">Ngarko recetën</button>
+  </form>
+</section>
+{% endblock %}

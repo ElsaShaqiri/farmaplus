@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Blerje me recetë{% endblock %}
+{% block content %}
+<a class="back" href="/shop">Kthehu te katalogu</a>
+<section class="card confirm left">
+  <ol class="steps">
+    <li class="{{ 'on' if step == 1 else 'done' }}">1. Verifikimi i recetës</li>
+    <li class="{{ 'on' if step == 2 }}">2. Porosia</li>
+  </ol>
+  <div class="r-item"><div class="pimg small ic-{{ product.icon }}">{{ icon(product.icon) }}</div>
+    <div><b>{{ product.name }}</b><br><span class="muted">{{ product.pack }} · {{ '%.2f' % product.price }} €</span></div></div>
+
+  {% if step == 1 %}
+  <p class="muted">Ky barnë jepet vetëm me recetë elektronike të aprovuar nga farmacisti. Zgjidh recetën tënde:</p>
+  <form method="POST" action="/produkt/{{ product.id }}/receta">
+    {% if csrf %}<input type="hidden" name="csrf_token" value="{{ csrf }}">{% endif %}
+    <label>Receta
+      <select name="prescription_id">
+        {% for r in items %}
+        <option value="{{ r.id }}">#{{ r.id }} · {{ r.medication }} · {{ r.status }}</option>
+        {% else %}
+        <option value="">Nuk ke receta</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="btn primary wide" type="submit">Verifiko recetën</button>
+  </form>
+  {% else %}
+  <div class="ok-line">✓ Receta #{{ rx.id }} ({{ rx.medication }}, {{ rx.doctor }}) u verifikua.</div>
+  <form method="POST" action="/checkout" class="buy">
+    {% if csrf %}<input type="hidden" name="csrf_token" value="{{ csrf }}">{% endif %}
+    <input type="hidden" name="product_id" value="{{ product.id }}">
+    <div class="qty">
+      <input type="number" name="quantity" value="1" min="1" max="{{ product.max_qty }}" aria-label="Sasia">
+      <button class="btn primary" type="submit">Përfundo porosinë</button>
+    </div>
+    <input class="coupon" name="coupon" placeholder="Kupon (opsional)" aria-label="Kupon">
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

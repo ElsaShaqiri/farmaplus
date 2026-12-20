@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Porosia #{{ oid }}{% endblock %}
+{% block content %}
+<section class="card confirm">
+  <div class="ok-icon">✓</div>
+  <h1>Porosia <span class="oid">#{{ oid }}</span> u krijua</h1>
+  <p class="muted">Farmacisti do ta përgatisë porosinë brenda ditës.</p>
+  <div class="receipt">
+    <div class="r-item"><div class="pimg small ic-{{ product.icon }}">{{ icon(product.icon) }}</div>
+      <div><b>{{ product.name }}</b><br><span class="muted">{{ product.pack }}</span></div></div>
+    <dl>
+      <dt>Çmimi për njësi</dt><dd>{{ '%.2f' % price }} €</dd>
+      <dt>Sasia</dt><dd>{{ qty }}</dd>
+      {% if code %}<dt>Kuponi {{ code }}</dt><dd>−{{ '%.2f' % discount }} €</dd>{% endif %}
+      <dt>Transporti</dt><dd>0.00 €</dd>
+      <dt class="tot">Totali</dt><dd class="tot">{{ '%.2f' % total }} €</dd>
+    </dl>
+  </div>
+  <div class="row-btns"><a class="btn ghost" href="/porosite/{{ oid }}">Detajet e porosisë</a><a class="btn primary" href="/shop">Vazhdo blerjen</a></div>
+</section>
+{% endblock %}

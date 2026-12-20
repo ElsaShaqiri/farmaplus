@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Katalogu{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Barnatore online · Prishtinë</p>
+    <h1>Shëndeti yt, në duar të sigurta.</h1>
+    <p>Barnat pa recetë i porosit me një klik. Për barnat me recetë, farmacisti e kontrollon recetën para se ta përgatisë porosinë.</p>
+  </div>
+  <div class="hero-stats">
+    <div><b>{{ products|length }}</b><span>produkte</span></div>
+    <div><b>24h</b><span>dërgesa</span></div>
+    <div><b>-10%</b><span>MIRESEVINI10</span></div>
+  </div>
+</section>
+
+<form class="search" method="GET" action="/shop">
+  <input name="q" value="{{ q }}" placeholder="Kërko barnin, p.sh. Vitaminë" aria-label="Kërko">
+  <button class="btn primary" type="submit">Kërko</button>
+  {% if q %}<a class="btn ghost" href="/shop">Pastro</a>{% endif %}
+</form>
+{% if q %}
+<p class="search-info">Rezultatet për: <b>{{ q }}</b> ({{ products|length }})</p>
+{% endif %}
+
+<section class="grid">
+{% for p in products %}
+  <article class="card product">
+    <div class="pimg ic-{{ p.icon }}{{ ' photo' if photos.get(p.id) }}">{% if photos.get(p.id) %}<img src="{{ url_for('static', filename='img/produkte/' ~ photos[p.id]) }}" alt="{{ p.name }}" loading="lazy">{% else %}{{ icon(p.icon) }}{% endif %}</div>
+    <span class="badge {{ 'badge-offer' if 'max' in p.badge else '' }} {{ 'badge-rx' if p.rx_required else '' }}">{{ p.badge }}</span>
+    <p class="cat">{{ p.cat }}</p>
+    <h3>{{ p.name }}</h3>
+    <p class="pack">{{ p.pack }}</p>
+    {% if p.note %}<p class="note">{{ p.note }}</p>{% endif %}
+    {% if p.rx_required %}
+    <div class="buy">
+      <div class="price">{{ '%.2f' % p.price }} <small>€</small></div>
+      <a class="btn primary" href="/produkt/{{ p.id }}/receta">Bli me recetë</a>
+    </div>
+    {% else %}
+    <form method="POST" action="/checkout" class="buy">
+      {% if csrf %}<input type="hidden" name="csrf_token" value="{{ csrf }}">{% endif %}
+      <input type="hidden" name="product_id" value="{{ p.id }}">
+      <div class="price">{{ '%.2f' % p.price }} <small>€</small></div>
+      <div class="qty">
+        <input type="number" name="quantity" value="1" min="1" max="{{ p.max_qty }}" aria-label="Sasia">
+        <button class="btn primary" type="submit">Bli</button>
+      </div>
+      <input class="coupon" name="coupon" placeholder="Kupon (opsional)" aria-label="Kupon">
+    </form>
+    {% endif %}
+  </article>
+{% else %}
+  <div class="card empty">Nuk u gjet asnjë produkt.</div>
+{% endfor %}
+</section>
+{% endblock %}

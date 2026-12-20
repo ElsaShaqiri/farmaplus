@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Receta #{{ rx_id }}{% endblock %}
+{% block content %}
+<a class="back" href="/recetat">Kthehu te recetat</a>
+<section class="card rx-detail" id="rx" data-id="{{ rx_id }}">
+  <p class="muted">Duke ngarkuar recetën…</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/prescription.js') }}"></script>{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Paneli i farmacistit{% endblock %}
+{% block content %}
+<h1 class="page-title">Paneli i farmacistit</h1>
+<p class="muted lead">Aprovimi i recetave, të gjitha porositë dhe çmimet e katalogut.</p>
+{% if done %}<div class="ok-line">✓ {{ done }}</div>{% endif %}
+
+<h2 class="sub">Recetat në pritje</h2>
+<div class="card table-card">
+<table>
+  <thead><tr><th>Nr.</th><th>Pacienti</th><th>Barni</th><th>Mjeku</th><th>Data</th><th></th></tr></thead>
+  <tbody>
+  {% for r in pending %}
+    <tr><td>#{{ r.id }}</td><td>{{ r.patient }}</td><td>{{ r.medication }}</td><td>{{ r.doctor }}</td><td>{{ r.date }}</td>
+      <td><form method="POST" action="/admin/recetat/{{ r.id }}/aprovo">
+        {% if csrf %}<input type="hidden" name="csrf_token" value="{{ csrf }}">{% endif %}
+        <button class="btn primary small" type="submit">Aprovo</button></form></td></tr>
+  {% else %}
+    <tr><td colspan="6" class="muted">Nuk ka receta në pritje.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2 class="sub">Recetat e ngarkuara nga klientët</h2>
+<div class="card table-card">
+<table>
+  <thead><tr><th>Nr.</th><th>Klienti</th><th>Skedari</th><th>Lloji</th><th>Madhësia</th><th>Data</th></tr></thead>
+  <tbody>
+  {% for up in uploads %}
+    <tr><td>#{{ up.id }}</td><td>{{ up.customer }}</td><td><a href="/uploads/{{ up.stored }}">{{ up.original }}</a></td><td>{{ up.ctype }}</td><td>{{ (up.size ~ " B") if up.size < 1024 else ((up.size / 1024)|round(1) ~ " KB") }}</td><td>{{ up.created }}</td></tr>
+  {% else %}
+    <tr><td colspan="6" class="muted">Nuk ka receta të ngarkuara.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2 class="sub">Të gjitha porositë</h2>
+<div class="card table-card">
+<table>
+  <thead><tr><th>Nr.</th><th>Klienti</th><th>Produkti</th><th>Sasia</th><th>Çmimi</th><th>Totali</th><th>Kuponi</th><th>Data</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr><td><a href="/porosite/{{ o.id }}">#{{ o.id }}</a></td><td>{{ o.customer }}</td><td>{{ o.product }}</td><td>{{ o.qty }}</td>
+      <td>{{ '%.2f' % o.price }} €</td><td><b>{{ '%.2f' % o.total }} €</b></td><td>{{ o.coupon or '–' }}</td><td>{{ o.created }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2 class="sub">Çmimet e katalogut</h2>
+<div class="card table-card">
+<table>
+  <thead><tr><th>Nr.</th><th>Produkti</th><th>Statusi</th><th>Çmimi (€)</th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr><td>#{{ p.id }}</td><td>{{ p.name }}</td><td>{{ 'aktiv' if p.active else 'i tërhequr' }}</td>
+      <td><form class="inline" method="POST" action="/admin/produktet/{{ p.id }}/cmimi">
+        {% if csrf %}<input type="hidden" name="csrf_token" value="{{ csrf }}">{% endif %}
+        <input name="price" value="{{ '%.2f' % p.price }}" aria-label="Çmimi">
+        <button class="btn ghost small" type="submit">Ruaj</button></form></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

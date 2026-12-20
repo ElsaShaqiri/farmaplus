@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if csrf %}<meta name="csrf-token" content="{{ csrf }}">{% endif %}
+  <title>{% block title %}FarmaPlus{% endblock %} · FarmaPlus</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% macro logo() %}
+<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+  <rect width="40" height="40" rx="12" fill="url(#lg)"/>
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+  <path d="M16 9h8v7h7v8h-7v7h-8v-7H9v-8h7z" fill="#fff"/>
+</svg>
+{% endmacro %}
+{% if user %}
+<header class="topbar">
+  <a class="brand" href="{{ url_for('shop') }}">{{ logo() }}<span>Farma<b>Plus</b></span></a>
+  <nav>
+    <a href="{{ url_for('shop') }}" class="{{ 'active' if path == '/shop' or path.startswith('/produkt') }}">Katalogu</a>
+    <a href="{{ url_for('prescriptions') }}" class="{{ 'active' if path.startswith('/recetat') }}">Recetat e mia</a>
+    <a href="{{ url_for('orders') }}" class="{{ 'active' if path.startswith('/porosite') }}">Porositë</a>
+    <a href="{{ url_for('profile') }}" class="{{ 'active' if path == '/profili' }}">Profili</a>
+    {% if role == 'farmacist' %}<a href="{{ url_for('admin') }}" class="{{ 'active' if path.startswith('/admin') }}">Paneli i farmacistit</a>{% endif %}
+  </nav>
+  <div class="who">
+    <span class="mode {{ 'mode-secure' if secure else 'mode-vuln' }}">{{ 'SECURE MODE' if secure else 'LAB · i cenueshëm' }}</span>
+    <span class="avatar">{{ user[0] }}</span>
+    <span class="uname">{{ user }}{% if role == 'farmacist' %} <small class="role">farmacist</small>{% endif %}</span>
+    <a class="logout" href="{{ url_for('logout') }}">Dil</a>
+  </div>
+</header>
+{% endif %}
+<main class="{% block mainclass %}container{% endblock %}">
+{% block content %}{% endblock %}
+</main>
+{% if user %}
+<footer class="foot">FarmaPlus · aplikacion lokal për testim me Burp Suite · Siguria në Internet, FIEK 2026 · të dhënat janë fiktive</footer>
+{% endif %}
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
